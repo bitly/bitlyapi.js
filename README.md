@@ -16,8 +16,8 @@ npm install @bitly/api-client
 import { BitlinksApi, QRCodesApi } from '@bitly/api-client';
 
 const bitlinksApi = new BitlinksApi({ accessToken: 'BITLY_ACCESS_TOKEN' });
-const link = await bitlinksApi.createBitlink({
-    shorten: {
+const link = await bitlinksApi.createFullBitlink({
+    full_shorten: {
         long_url: "https://your-long-url.com/",
         domain: "bit.ly",
         // group_guid: ...
