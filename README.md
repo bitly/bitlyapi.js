@@ -20,6 +20,7 @@ const link = await bitlinksApi.createFullBitlink({
     full_shorten: {
         long_url: "https://your-long-url.com/",
         domain: "bit.ly",
+        keyword: "my-custom-link", // custom back-half: bit.ly/my-custom-link
         // group_guid: ...
     }
 });
