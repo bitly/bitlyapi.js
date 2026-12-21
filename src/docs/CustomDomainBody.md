@@ -23,6 +23,8 @@ Name | Type
 `validation_error` | string
 `deeplink_apps` | [Array&lt;MinimalDeeplinkApp&gt;](MinimalDeeplinkApp.md)
 `upgrade_insecure_requests` | boolean
+`is_complimentary` | boolean
+`link_creation_status` | string
 `ssl_cert` | [PublicSSLCert](PublicSSLCert.md)
 
 ## Example
@@ -48,6 +50,8 @@ const example = {
   "validation_error": null,
   "deeplink_apps": null,
   "upgrade_insecure_requests": null,
+  "is_complimentary": null,
+  "link_creation_status": null,
   "ssl_cert": null,
 } satisfies CustomDomainBody
 

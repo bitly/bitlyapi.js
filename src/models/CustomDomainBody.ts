@@ -131,6 +131,18 @@ export interface CustomDomainBody {
      */
     upgrade_insecure_requests?: boolean;
     /**
+     * true when Bitly registered this domain as the organization's complimentary domain
+     * @type {boolean}
+     * @memberof CustomDomainBody
+     */
+    is_complimentary?: boolean;
+    /**
+     * whether new links can be created on this domain. `preserve_access` means the domain was chosen to keep at a scheduled downgrade; `disabled` means it is over the plan's custom domain limit (existing links still redirect)
+     * @type {CustomDomainBodyLinkCreationStatusEnum}
+     * @memberof CustomDomainBody
+     */
+    link_creation_status?: CustomDomainBodyLinkCreationStatusEnum;
+    /**
      * 
      * @type {PublicSSLCert}
      * @memberof CustomDomainBody
@@ -146,6 +158,15 @@ export enum CustomDomainBodyValidationStatusEnum {
     ok = 'ok',
     pending = 'pending',
     error = 'error'
+}
+/**
+* @export
+* @enum {string}
+*/
+export enum CustomDomainBodyLinkCreationStatusEnum {
+    enabled = 'enabled',
+    preserve_access = 'preserve_access',
+    disabled = 'disabled'
 }
 
 
@@ -182,6 +203,8 @@ export function CustomDomainBodyFromJSONTyped(json: any, ignoreDiscriminator: bo
         'validation_error': json['validation_error'] == null ? undefined : json['validation_error'],
         'deeplink_apps': json['deeplink_apps'] == null ? undefined : ((json['deeplink_apps'] as Array<any>).map(MinimalDeeplinkAppFromJSON)),
         'upgrade_insecure_requests': json['upgrade_insecure_requests'] == null ? undefined : json['upgrade_insecure_requests'],
+        'is_complimentary': json['is_complimentary'] == null ? undefined : json['is_complimentary'],
+        'link_creation_status': json['link_creation_status'] == null ? undefined : json['link_creation_status'],
         'ssl_cert': json['ssl_cert'] == null ? undefined : PublicSSLCertFromJSON(json['ssl_cert']),
     };
 }
@@ -213,6 +236,8 @@ export function CustomDomainBodyToJSONTyped(value?: CustomDomainBody | null, ign
         'validation_error': value['validation_error'],
         'deeplink_apps': value['deeplink_apps'] == null ? undefined : ((value['deeplink_apps'] as Array<any>).map(MinimalDeeplinkAppToJSON)),
         'upgrade_insecure_requests': value['upgrade_insecure_requests'],
+        'is_complimentary': value['is_complimentary'],
+        'link_creation_status': value['link_creation_status'],
         'ssl_cert': PublicSSLCertToJSON(value['ssl_cert']),
     };
 }

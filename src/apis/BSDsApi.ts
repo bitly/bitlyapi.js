@@ -512,7 +512,7 @@ export class BSDsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and takes up to 24 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.
+     * Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and can take up to 48 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.
      * Add a custom domain you own
      */
     async validateCustomDomainRaw(requestParameters: ValidateCustomDomainRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DomainValidate>> {
@@ -523,7 +523,7 @@ export class BSDsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and takes up to 24 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.
+     * Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and can take up to 48 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.
      * Add a custom domain you own
      */
     async validateCustomDomain(requestParameters: ValidateCustomDomainRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DomainValidate> {
