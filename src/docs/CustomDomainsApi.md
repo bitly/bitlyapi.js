@@ -164,6 +164,7 @@ example().catch(console.error);
 | **403** | FORBIDDEN |  -  |
 | **429** | TOO_MANY_REQUESTS |  -  |
 | **500** | INTERNAL_ERROR |  -  |
+| **503** | TEMPORARILY_UNAVAILABLE |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
