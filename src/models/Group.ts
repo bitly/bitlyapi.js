@@ -68,11 +68,17 @@ export interface Group {
      */
     organization_guid: string;
     /**
-     * 
+     * The group's custom domains that can be used to create links.
      * @type {Array<string>}
      * @memberof Group
      */
     bsds: Array<string>;
+    /**
+     * The group's disabled custom domains, which can't be used to create new links. Existing links on them keep working and can be edited. Omitted when there are none.
+     * @type {Array<string>}
+     * @memberof Group
+     */
+    disabled_bsds?: Array<string>;
 }
 
 /**
@@ -109,6 +115,7 @@ export function GroupFromJSONTyped(json: any, ignoreDiscriminator: boolean): Gro
         'role': json['role'],
         'organization_guid': json['organization_guid'],
         'bsds': json['bsds'],
+        'disabled_bsds': json['disabled_bsds'] == null ? undefined : json['disabled_bsds'],
     };
 }
 
@@ -132,6 +139,7 @@ export function GroupToJSONTyped(value?: Group | null, ignoreDiscriminator: bool
         'role': value['role'],
         'organization_guid': value['organization_guid'],
         'bsds': value['bsds'],
+        'disabled_bsds': value['disabled_bsds'],
     };
 }
 

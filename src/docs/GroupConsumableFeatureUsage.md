@@ -9,6 +9,9 @@ Name | Type
 `name` | string
 `description` | string
 `count` | number
+`limit` | number
+`is_enforced` | boolean
+`is_limited` | boolean
 
 ## Example
 
@@ -20,6 +23,9 @@ const example = {
   "name": null,
   "description": null,
   "count": null,
+  "limit": null,
+  "is_enforced": null,
+  "is_limited": null,
 } satisfies GroupConsumableFeatureUsage
 
 console.log(example)

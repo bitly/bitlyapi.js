@@ -39,6 +39,11 @@ import {
     InternalErrorToJSON,
 } from '../models/InternalError';
 import {
+    type TemporarilyUnavailable,
+    TemporarilyUnavailableFromJSON,
+    TemporarilyUnavailableToJSON,
+} from '../models/TemporarilyUnavailable';
+import {
     type TooManyRequests,
     TooManyRequestsFromJSON,
     TooManyRequestsToJSON,

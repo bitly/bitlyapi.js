@@ -37,6 +37,24 @@ export interface GroupConsumableFeatureUsage {
      * @memberof GroupConsumableFeatureUsage
      */
     count?: number;
+    /**
+     * the group's own limit, a separate ceiling under its organization's limit. -1 means the group has no limit and is bounded only by the organization. 0 is a real limit: the group is blocked from using the feature
+     * @type {number}
+     * @memberof GroupConsumableFeatureUsage
+     */
+    limit?: number;
+    /**
+     * whether the group has its own limit for this feature (limit is not -1)
+     * @type {boolean}
+     * @memberof GroupConsumableFeatureUsage
+     */
+    is_enforced?: boolean;
+    /**
+     * whether the group has reached its own limit. This does not reflect the organization's limit: a group can report false while its organization is limited, and is still blocked in that case
+     * @type {boolean}
+     * @memberof GroupConsumableFeatureUsage
+     */
+    is_limited?: boolean;
 }
 
 /**
@@ -59,6 +77,9 @@ export function GroupConsumableFeatureUsageFromJSONTyped(json: any, ignoreDiscri
         'name': json['name'] == null ? undefined : json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'count': json['count'] == null ? undefined : json['count'],
+        'limit': json['limit'] == null ? undefined : json['limit'],
+        'is_enforced': json['is_enforced'] == null ? undefined : json['is_enforced'],
+        'is_limited': json['is_limited'] == null ? undefined : json['is_limited'],
     };
 }
 
@@ -76,6 +97,9 @@ export function GroupConsumableFeatureUsageToJSONTyped(value?: GroupConsumableFe
         'name': value['name'],
         'description': value['description'],
         'count': value['count'],
+        'limit': value['limit'],
+        'is_enforced': value['is_enforced'],
+        'is_limited': value['is_limited'],
     };
 }
 
