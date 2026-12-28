@@ -15,6 +15,7 @@ Name | Type
 `role` | string
 `organization_guid` | string
 `bsds` | Array&lt;string&gt;
+`disabled_bsds` | Array&lt;string&gt;
 
 ## Example
 
@@ -32,6 +33,7 @@ const example = {
   "role": null,
   "organization_guid": null,
   "bsds": null,
+  "disabled_bsds": null,
 } satisfies Group
 
 console.log(example)
